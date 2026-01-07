@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE - Premium Skincare</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#b08968', // Coklat tanah liat lembut
+                        secondary: '#ede0d4', // Nude terang
+                        dark: '#3c2f2f', // Coklat gelap
+                        accent: '#ddb892'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #b08968; border-radius: 10px; }
+        
+        /* Animasi Transisi Halaman */
+        .page-enter { opacity: 0; transform: translateY(10px); animation: enter 0.6s forwards; }
+        @keyframes enter { to { opacity: 1; transform: translateY(0); } }
+
+        /* Hide Number Input Arrows */
+        input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-gray-700 antialiased overflow-x-hidden">
+
+    <div id="login-page" class="fixed inset-0 z-50 bg-white grid grid-cols-1 md:grid-cols-2 h-screen overflow-hidden">
+        <div class="hidden md:block relative">
+            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Model">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="absolute bottom-10 left-10 text-white p-6">
+                <h2 class="font-serif text-4xl italic">"Beauty begins the moment you decide to be yourself."</h2>
+                <p class="mt-2 text-sm font-light tracking-widest">— COCO CHANEL</p>
+            </div>
+        </div>
+        <div class="flex items-center justify-center p-8 lg:p-16 bg-[#FAFAFA]">
+            <div class="w-full max-w-md page-enter">
+                <div class="text-center mb-10">
+                    <h1 class="font-serif text-4xl font-bold text-dark tracking-wide mb-2">LUMIÈRE</h1>
+                    <p class="text-gray-500 text-sm tracking-wide">PLEASE LOGIN TO YOUR ACCOUNT</p>
+                </div>
+                
+                <form onsubmit="handleLogin(event)" class="space-y-6">
+                    <div class="relative">
+                        <input type="text" id="username" class="peer w-full border-b-2 border-gray-300 bg-transparent py-2 text-gray-900 placeholder-transparent focus:border-primary focus:outline-none transition-colors" placeholder="Username" required>
+                        <label for="username" class="absolute left-0 -top-3.5 text-sm text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-sm peer-focus:text-primary">Username (admin)</label>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="password" class="peer w-full border-b-2 border-gray-300 bg-transparent py-2 text-gray-900 placeholder-transparent focus:border-primary focus:outline-none transition-colors" placeholder="Password" required>
+                        <label for="password" class="absolute left-0 -top-3.5 text-sm text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-sm peer-focus:text-primary">Password (123)</label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-dark text-white font-medium py-4 rounded-none hover:bg-primary transition-all duration-300 tracking-widest text-sm uppercase shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Sign In
+                    </button>
+                </form>
+                <p class="mt-8 text-center text-xs text-gray-400">Copyright © 2024 Lumière Beauty</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app" class="hidden relative">
+        
+        <nav class="fixed w-full z-40 top-0 transition-all duration-300" id="navbar">
+            <div class="absolute inset-0 bg-white/80 backdrop-blur-md border-b border-gray-100"></div>
+            <div class="container mx-auto px-6 py-4 relative flex justify-between items-center">
+                <a href="#" class="font-serif text-2xl font-bold tracking-widest text-dark">LUMIÈRE.</a>
+                
+                <div class="hidden md:flex space-x-10 text-xs font-medium tracking-widest uppercase text-gray-500">
+                    <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                    <a href="#shop" class="hover:text-primary transition-colors">Shop</a>
+                    <a href="#about" class="hover:text-primary transition-colors">Story</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <div class="hidden md:block text-right">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-wider">Welcome,</p>
+                        <p id="user-display" class="text-xs font-bold text-dark uppercase tracking-wide">Guest</p>
+                    </div>
+                    <button class="relative group">
+                        <i class="fa-solid fa-bag-shopping text-xl text-dark group-hover:text-primary transition"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-2 bg-primary text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="handleLogout()" class="text-dark hover:text-red-500 transition ml-2">
+                        <i class="fa-solid fa-right-from-bracket text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <header id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-secondary/30">
+            <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1 page-enter">
+                    <span class="text-primary font-bold tracking-widest text-xs uppercase mb-4 block">New Collection 2024</span>
+                    <h1 class="font-serif text-5xl lg:text-7xl text-dark leading-tight mb-6">
+                        Reveal Your <br> <span class="italic text-primary">Inner Glow</span>
+                    </h1>
+                    <p class="text-gray-600 mb-8 leading-relaxed max-w-md">
+                        Temukan koleksi skincare organik premium yang dirancang untuk mengembalikan vitalitas kulit alami Anda. Tanpa paraben, 100% vegan.
+                    </p>
+                    <a href="#shop" class="inline-block bg-dark text-white px-10 py-4 text-xs font-bold uppercase tracking-widest hover:bg-primary transition-colors duration-300">
+                        Shop Now
+                    </a>
+                </div>
+                <div class="order-1 lg:order-2 relative group">
+                    <div class="absolute inset-0 bg-primary/20 rounded-t-[10rem] rounded-b-[2rem] transform rotate-3 scale-95 transition-transform duration-500 group-hover:rotate-0"></div>
+                    <img src="FOTO.jpg" alt="Hero Product" class="relative z-10 w-full rounded-t-[10rem] rounded-b-[2rem] shadow-2xl object-cover h-[500px]">
+                </div>
+            </div>
+        </header>
+
+        <div class="bg-dark text-white py-4 overflow-hidden">
+            <div class="container mx-auto px-6 flex justify-around text-xs uppercase tracking-widest font-medium opacity-80">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-leaf"></i> 100% Vegan</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-flask"></i> Dermatologist Tested</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-recycle"></i> Eco Friendly</span>
+            </div>
+        </div>
+
+        <section id="shop" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                    <div>
+                        <h2 class="font-serif text-4xl text-dark mb-4">Best Sellers</h2>
+                        <div class="h-1 w-20 bg-primary"></div>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-8 md:mt-0 overflow-x-auto pb-2 md:pb-0" id="filter-buttons">
+                        <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 text-xs font-bold uppercase tracking-widest border border-dark bg-dark text-white transition-all">All</button>
+                        <button onclick="filterProducts('Face')" class="filter-btn px-6 py-2 text-xs font-bold uppercase tracking-widest border border-gray-200 text-gray-500 hover:border-dark hover:text-dark transition-all">Face</button>
+                        <button onclick="filterProducts('Lips')" class="filter-btn px-6 py-2 text-xs font-bold uppercase tracking-widest border border-gray-200 text-gray-500 hover:border-dark hover:text-dark transition-all">Lips</button>
+                        <button onclick="filterProducts('Eyes')" class="filter-btn px-6 py-2 text-xs font-bold uppercase tracking-widest border border-gray-200 text-gray-500 hover:border-dark hover:text-dark transition-all">Eyes</button>
+                    </div>
+                </div>
+
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+                    </div>
+            </div>
+        </section>
+
+        <section id="about" class="relative py-24 bg-fixed bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1556228578-8d88e632b85a?q=80&w=2000&auto=format&fit=crop');">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="container mx-auto px-6 relative z-10 text-center text-white">
+                <h2 class="font-serif text-4xl md:text-5xl mb-6">Clean Beauty Revolution</h2>
+                <p class="max-w-2xl mx-auto text-lg font-light mb-10 opacity-90">
+                    Kami percaya bahwa kecantikan tidak harus menyakiti bumi. Semua kemasan kami terbuat dari bahan daur ulang dari laut.
+                </p>
+                <button class="border border-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-white hover:text-dark transition-all duration-300">
+                    Read Our Story
+                </button>
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-[#1a1a1a] text-white pt-20 pb-10 border-t border-gray-800">
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="font-serif text-3xl mb-6 tracking-wider">LUMIÈRE.</h3>
+                    <p class="text-gray-400 text-sm leading-7 max-w-sm">
+                        Menghadirkan kemewahan perawatan kulit yang efektif, aman, dan beretika. Bergabunglah dengan perjalanan kami menuju kulit yang lebih sehat.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-widest mb-6 text-primary">Explore</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Shop All</a></li>
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Ingredients</a></li>
+                        <li><a href="#" class="hover:text-white transition">Journal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-widest mb-6 text-primary">Newsletter</h4>
+                    <div class="flex border-b border-gray-700 pb-2">
+                        <input type="email" placeholder="Your email address" class="bg-transparent w-full outline-none text-sm text-white placeholder-gray-500">
+                        <button class="text-gray-400 hover:text-white uppercase text-xs font-bold">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="container mx-auto px-6 text-center text-xs text-gray-600 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2024 Lumière Skin. All rights reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <i class="fa-brands fa-instagram hover:text-white transition cursor-pointer"></i>
+                    <i class="fa-brands fa-tiktok hover:text-white transition cursor-pointer"></i>
+                    <i class="fa-brands fa-pinterest hover:text-white transition cursor-pointer"></i>
+                </div>
+            </div>
+        </footer>
+
+        <div id="toast" class="fixed top-24 right-5 bg-white border-l-4 border-primary shadow-2xl p-4 rounded-r translate-x-full transition-transform duration-300 z-50 flex items-center gap-4 min-w-[300px]">
+            <div class="text-green-500 text-xl"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+                <h4 class="text-sm font-bold text-dark">Added to Bag</h4>
+                <p id="toast-message" class="text-xs text-gray-500">Product added successfully</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA PRODUK (Updated) ---
+        const products = [
+            { id: 1, name: "Hydra Glow Serum", price: 299000, category: "Face", image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600&auto=format&fit=crop", isNew: true },
+            { id: 2, name: "Silk Matte Lipstick", price: 189000, category: "Lips", image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=600&auto=format&fit=crop", isNew: false },
+            { id: 3, name: "Rose Water Toner", price: 145000, category: "Face", image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=600&auto=format&fit=crop", isNew: false },
+            { id: 4, name: "Volumizing Mascara", price: 155000, category: "Eyes", image: "https://images.unsplash.com/photo-1631214500115-598fc2cb8d2d?q=80&w=600&auto=format&fit=crop", isNew: true },
+            { id: 5, name: "Night Repair Cream", price: 350000, category: "Face", image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?q=80&w=600&auto=format&fit=crop", isNew: false },
+            { id: 6, name: "Eyeshadow Palette", price: 420000, category: "Eyes", image: "https://images.unsplash.com/photo-1596462502278-27bfdd403cc2?q=80&w=600&auto=format&fit=crop", isNew: false },
+            { id: 7, name: "Tinted Lip Balm", price: 99000, category: "Lips", image: "https://images.unsplash.com/photo-1629198688000-71f23e745b6e?q=80&w=600&auto=format&fit=crop", isNew: true },
+            { id: 8, name: "Daily Sunscreen", price: 175000, category: "Face", image: "https://images.unsplash.com/photo-1556228720-196740c49157?q=80&w=600&auto=format&fit=crop", isNew: false },
+        ];
+
+        let cartCount = 0;
+
+        // --- AUTH LOGIC ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === "admin" && pass === "123") {
+                const loginPage = document.getElementById('login-page');
+                const mainApp = document.getElementById('main-app');
+                
+                // Animasi Transisi Keluar
+                loginPage.classList.add('opacity-0', 'transition-opacity', 'duration-500');
+                
+                setTimeout(() => {
+                    loginPage.classList.add('hidden');
+                    mainApp.classList.remove('hidden');
+                    mainApp.classList.add('page-enter'); // Animasi masuk
+                }, 500);
+
+                document.getElementById('user-display').innerText = user;
+                renderProducts(products); // Render semua produk awal
+            } else {
+                alert("Login Gagal! Gunakan: admin / 123");
+            }
+        }
+
+        function handleLogout() {
+            if(confirm('Logout dari akun?')) {
+                location.reload(); // Refresh halaman paling mudah
+            }
+        }
+
+        // --- SHOP LOGIC ---
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        function renderProducts(data) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = "";
+
+            data.forEach((item, index) => {
+                // Badge Logic
+                const badge = item.isNew 
+                    ? `<span class="absolute top-0 left-0 bg-dark text-white text-[10px] uppercase font-bold px-3 py-1 tracking-widest z-10">New</span>` 
+                    : '';
+
+                // Staggered Animation Delay
+                const delay = index * 100;
+
+                const card = `
+                    <div class="group relative fade-in-up" style="animation-delay: ${delay}ms">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-gray-100 mb-4">
+                            ${badge}
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-110">
+                            
+                            <button onclick="addToCart('${item.name}')" class="absolute bottom-0 left-0 w-full bg-white/90 backdrop-blur text-dark py-4 uppercase text-xs font-bold tracking-widest translate-y-full group-hover:translate-y-0 transition duration-300 hover:bg-primary hover:text-white border-t border-gray-100">
+                                Add to Cart
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">${item.category}</p>
+                            <h3 class="font-serif text-lg text-dark mb-1 group-hover:text-primary transition">${item.name}</h3>
+                            <p class="text-sm font-medium text-gray-600">${formatRupiah(item.price)}</p>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function filterProducts(category) {
+            // Update Visual Button
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                // Reset style
+                btn.className = "filter-btn px-6 py-2 text-xs font-bold uppercase tracking-widest border border-gray-200 text-gray-500 hover:border-dark hover:text-dark transition-all cursor-pointer";
+                if(btn.innerText.toLowerCase() === category.toLowerCase() || (category === 'all' && btn.innerText === 'All')) {
+                    // Set Active Style
+                    btn.className = "filter-btn px-6 py-2 text-xs font-bold uppercase tracking-widest border border-dark bg-dark text-white transition-all cursor-pointer";
+                }
+            });
+
+            // Filter Data
+            if(category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        function addToCart(name) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            
+            // Show Toast
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = `${name} has been added.`;
+            
+            toast.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
